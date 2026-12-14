@@ -447,7 +447,7 @@ export default function BundlerAcademy() {
             <p className="mt-6 text-base sm:text-lg text-white/50 leading-relaxed max-w-xl">
               Private crypto education community teaching launch mechanics, wallet strategy, launch preparation, liquidity concepts, and market behavior analysis.
             </p>
-            <div className="mt-10 flex flex-col sm:flex-row gap-4">
+            <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-4">
               <button
                 onClick={startCheckout}
                 disabled={loading}
@@ -462,6 +462,14 @@ export default function BundlerAcademy() {
               >
                 Dev 1 on 1 Training
               </button>
+              <a
+                href="https://discord.gg/a5j6WSzPRc"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-white/10 text-white/70 text-sm tracking-[0.15em] uppercase hover:border-emerald-400/40 hover:text-emerald-300 transition-all"
+              >
+                Join Community
+              </a>
             </div>
           </motion.div>
 
