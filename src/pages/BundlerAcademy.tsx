@@ -402,6 +402,14 @@ export default function BundlerAcademy() {
         keywords="crypto rug pulls, token launch, Solana education, crypto launches, rug pull strategies, launch education, Warren Guru, crypto community, Solana bundler, token lifecycle, wallet management"
       />
 
+      {/* animated grid bg */}
+      <div className="pointer-events-none fixed inset-0 opacity-[0.06]"
+        style={{
+          backgroundImage: 'linear-gradient(rgba(0,255,136,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,136,0.4) 1px, transparent 1px)',
+          backgroundSize: '60px 60px',
+        }} />
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,255,136,0.08),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(0,180,255,0.06),transparent_60%)]" />
+
       {/* Navbar */}
       <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-black/40 border-b border-white/5">
         <div className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3.5">
@@ -423,6 +431,60 @@ export default function BundlerAcademy() {
           </button>
         </div>
       </header>
+
+      {/* HERO */}
+      <section className="relative pt-32 sm:pt-40 pb-20 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <motion.div initial="hidden" animate="visible" variants={fade}>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/[0.04] mb-6">
+              <div className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-[10px] tracking-[0.3em] uppercase text-emerald-300/80">Private Solana Academy</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
+              Learn Solana Launch Strategy<br />
+              <span className="bg-gradient-to-r from-emerald-300 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">Before Everyone Else.</span>
+            </h1>
+            <p className="mt-6 text-base sm:text-lg text-white/50 leading-relaxed max-w-xl">
+              Private crypto education community teaching launch mechanics, wallet strategy, launch preparation, liquidity concepts, and market behavior analysis.
+            </p>
+            <div className="mt-10 flex flex-col sm:flex-row gap-4">
+              <button
+                onClick={startCheckout}
+                disabled={loading}
+                className="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-medium text-black bg-gradient-to-r from-emerald-400 to-cyan-400 text-sm tracking-[0.15em] uppercase shadow-[0_0_30px_-5px_rgba(0,255,136,0.7)] hover:shadow-[0_0_45px_-3px_rgba(0,255,136,0.95)] transition-all disabled:opacity-60"
+              >
+                {loading ? 'Loading…' : 'Join For $999'}
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </button>
+              <button
+                onClick={openTraining}
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-white/10 text-white/70 text-sm tracking-[0.15em] uppercase hover:border-emerald-400/40 hover:text-emerald-300 transition-all"
+              >
+                Dev 1 on 1 Training
+              </button>
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
+            <HeroVisual />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* TRUST BAR */}
+      <section className="px-4 sm:px-6 py-12 border-y border-white/5 bg-white/[0.01]">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
+          {trust.map((t, i) => (
+            <motion.div
+              key={t} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fade} custom={i}
+              className="rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-md px-5 py-5 text-center"
+            >
+              <Shield className="h-4 w-4 mx-auto text-emerald-300/70 mb-2" />
+              <div className="text-xs sm:text-sm tracking-wider text-white/70">{t}</div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
 
       {/* In-app Solana payment modal */}
       <AnimatePresence>
@@ -649,6 +711,151 @@ export default function BundlerAcademy() {
                     </>
                   )}
                 </>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* DEV 1-ON-1 TRAINING MODAL */}
+      <AnimatePresence>
+        {trainOpen && (
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+            onClick={() => !trainLoading && setTrainOpen(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.96, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.96, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-md rounded-2xl border border-emerald-400/20 bg-gradient-to-b from-black to-emerald-950/20 p-6 shadow-[0_0_60px_-10px_rgba(0,255,136,0.3)]"
+            >
+              <button
+                onClick={() => setTrainOpen(false)}
+                className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors"
+              >
+                <X className="h-5 w-5" />
+              </button>
+
+              <div className="mb-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20 mb-3">
+                  <Sparkles className="h-3 w-3 text-emerald-300" />
+                  <span className="text-[10px] tracking-[0.25em] uppercase text-emerald-300">Live 1-on-1</span>
+                </div>
+                <h2 className="text-2xl font-bold tracking-tight">Dev 1 on 1 Training</h2>
+                <p className="mt-1.5 text-sm text-white/50">Private screen-share session with Warren.</p>
+              </div>
+
+              {!trainPayment ? (
+                <>
+                  <div className="mb-4">
+                    <label className="text-[10px] tracking-[0.25em] uppercase text-white/40 mb-2 block">Hours</label>
+                    <div className="flex items-center gap-3">
+                      <button
+                        onClick={() => setTrainHours(Math.max(1, trainHours - 1))}
+                        className="h-10 w-10 rounded-lg border border-white/10 hover:border-emerald-400/40 text-white/60 hover:text-emerald-300 transition-all"
+                      >−</button>
+                      <div className="flex-1 text-center font-mono text-xl text-white">{trainHours}</div>
+                      <button
+                        onClick={() => setTrainHours(Math.min(12, trainHours + 1))}
+                        className="h-10 w-10 rounded-lg border border-white/10 hover:border-emerald-400/40 text-white/60 hover:text-emerald-300 transition-all"
+                      >+</button>
+                    </div>
+                  </div>
+
+                  <div className="mb-5">
+                    <label className="text-[10px] tracking-[0.25em] uppercase text-white/40 mb-2 block">Lifetime Member Coupon (optional)</label>
+                    <input
+                      type="text"
+                      value={trainCoupon}
+                      onChange={(e) => setTrainCoupon(e.target.value)}
+                      placeholder="Enter coupon code"
+                      className={`w-full px-4 py-2.5 bg-white/[0.04] border rounded-lg text-sm text-white placeholder:text-white/20 focus:outline-none transition-colors font-mono ${
+                        trainLifetime ? 'border-emerald-400/50 focus:border-emerald-400/80' : 'border-white/10 focus:border-white/30'
+                      }`}
+                    />
+                    {trainLifetime && (
+                      <p className="mt-1.5 text-[11px] text-emerald-300/90">✓ Lifetime rate unlocked — 1 SOL/hour</p>
+                    )}
+                  </div>
+
+                  <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 mb-5 space-y-2.5">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-white/50">Rate</span>
+                      <span className="text-white font-mono">
+                        {trainRate} SOL / hour
+                        {trainLifetime && <span className="ml-2 text-[10px] uppercase tracking-wider text-emerald-300/80">Lifetime</span>}
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span className="text-white/50">{trainHours} × {trainRate} SOL</span>
+                      <span className="text-white/70 font-mono">{trainTotalSol} SOL</span>
+                    </div>
+                    <div className="h-px bg-white/[0.06]" />
+                    <div className="flex justify-between items-baseline">
+                      <span className="text-xs tracking-[0.2em] uppercase text-white/40">Total</span>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-emerald-300 font-mono">{trainTotalSol} SOL</div>
+                        {solRate > 0 && (
+                          <div className="text-[10px] text-white/40 font-mono">≈ ${(trainTotalSol * solRate).toFixed(2)} USD</div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={startTraining}
+                    disabled={trainLoading || trainTotalSol <= 0}
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-medium text-black bg-gradient-to-r from-emerald-400 to-cyan-400 text-sm tracking-[0.15em] uppercase shadow-[0_0_30px_-5px_rgba(0,255,136,0.7)] hover:shadow-[0_0_45px_-3px_rgba(0,255,136,0.95)] transition-all disabled:opacity-60"
+                  >
+                    {trainLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Pay {trainTotalSol} SOL <ArrowRight className="h-4 w-4" /></>}
+                  </button>
+                  <p className="mt-3 text-center text-[10px] text-white/30 tracking-wider uppercase">Secure Solana checkout via NOWPayments</p>
+                </>
+              ) : (
+                <div className="space-y-4">
+                  <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.04] p-4">
+                    <div className="text-[10px] tracking-[0.25em] uppercase text-emerald-300/80 mb-1">Send Exactly</div>
+                    <div className="text-2xl font-bold text-emerald-300 font-mono">{trainPayment.pay_amount} SOL</div>
+                    <div className="text-[10px] text-white/40 mt-1">Network: Solana</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] tracking-[0.25em] uppercase text-white/40 mb-1.5">Pay Address</div>
+                    <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
+                      <code className="flex-1 text-[11px] text-white/80 font-mono break-all">{trainPayment.pay_address}</code>
+                      <button
+                        onClick={() => { navigator.clipboard.writeText(trainPayment.pay_address); }}
+                        className="text-white/40 hover:text-emerald-300 transition-colors"
+                      ><Copy className="h-4 w-4" /></button>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-white/60">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-300" />
+                    Status: <span className="font-mono text-emerald-300">{trainStatus}</span>
+                  </div>
+                  {(trainStatus === 'finished' || trainStatus === 'confirmed') && (
+                    <div className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 space-y-3">
+                      <div className="text-sm font-semibold text-emerald-200">✓ Payment confirmed</div>
+                      <div className="text-xs text-white/70 leading-relaxed">
+                        Next, <span className="text-emerald-300 font-medium">book your 1-on-1 session</span> on Calendly, then <span className="text-emerald-300 font-medium">open a ticket in Discord</span> so Warren is ready for you.
+                      </div>
+                      <a
+                        href="https://calendly.com/warrensappt/xit"
+                        target="_blank" rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-400 text-black text-xs font-semibold tracking-[0.15em] uppercase hover:bg-emerald-300 transition-all"
+                      >
+                        Book Session on Calendly <ArrowRight className="h-3.5 w-3.5" />
+                      </a>
+                      <a
+                        href="https://discord.gg/warrenguru"
+                        target="_blank" rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#5865F2]/15 border border-[#5865F2]/30 text-[#a5adf7] hover:bg-[#5865F2]/25 text-xs font-medium tracking-[0.15em] uppercase transition-all"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" /> Open Ticket in Discord
+                      </a>
+                    </div>
+                  )}
+                </div>
               )}
             </motion.div>
           </motion.div>
