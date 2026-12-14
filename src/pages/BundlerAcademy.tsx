@@ -448,14 +448,15 @@ export default function BundlerAcademy() {
               Private crypto education community teaching launch mechanics, wallet strategy, launch preparation, liquidity concepts, and market behavior analysis.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-4">
-              <button
-                onClick={startCheckout}
-                disabled={loading}
-                className="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-medium text-black bg-gradient-to-r from-emerald-400 to-cyan-400 text-sm tracking-[0.15em] uppercase shadow-[0_0_30px_-5px_rgba(0,255,136,0.7)] hover:shadow-[0_0_45px_-3px_rgba(0,255,136,0.95)] transition-all disabled:opacity-60"
+              <a
+                href="https://t.me/@blkman_bot"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-medium text-black bg-gradient-to-r from-emerald-400 to-cyan-400 text-sm tracking-[0.15em] uppercase shadow-[0_0_30px_-5px_rgba(0,255,136,0.7)] hover:shadow-[0_0_45px_-3px_rgba(0,255,136,0.95)] transition-all"
               >
-                {loading ? 'Loading…' : 'Join For $999'}
+                DOWNLOAD BLKMAN
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </a>
               <button
                 onClick={openTraining}
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-white/10 text-white/70 text-sm tracking-[0.15em] uppercase hover:border-emerald-400/40 hover:text-emerald-300 transition-all"
