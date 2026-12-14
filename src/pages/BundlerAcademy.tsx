@@ -449,7 +449,7 @@ export default function BundlerAcademy() {
             </p>
             <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
               <a
-                href="https://t.me/@blkman_bot"
+                href="https://t.me/blkman_bot"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-medium text-black bg-gradient-to-r from-emerald-400 to-cyan-400 text-sm tracking-[0.15em] uppercase shadow-[0_0_30px_-5px_rgba(0,255,136,0.7)] hover:shadow-[0_0_45px_-3px_rgba(0,255,136,0.95)] transition-all"
