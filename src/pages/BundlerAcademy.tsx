@@ -435,7 +435,7 @@ export default function BundlerAcademy() {
       {/* HERO */}
       <section className="relative pt-32 sm:pt-40 pb-20 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <motion.div initial="hidden" animate="visible" variants={fade}>
+          <motion.div initial="hidden" animate="visible" variants={fade} className="text-center flex flex-col items-center">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/[0.04] mb-6">
               <div className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-[10px] tracking-[0.3em] uppercase text-emerald-300/80">Private Solana Academy</span>
@@ -444,10 +444,10 @@ export default function BundlerAcademy() {
               Learn Solana Launch Strategy<br />
               <span className="bg-gradient-to-r from-emerald-300 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">Before Everyone Else.</span>
             </h1>
-            <p className="mt-6 text-base sm:text-lg text-white/50 leading-relaxed max-w-xl">
+            <p className="mt-6 text-base sm:text-lg text-white/50 leading-relaxed max-w-xl mx-auto">
               Private crypto education community teaching launch mechanics, wallet strategy, launch preparation, liquidity concepts, and market behavior analysis.
             </p>
-            <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-4">
+            <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
               <a
                 href="https://t.me/@blkman_bot"
                 target="_blank"
