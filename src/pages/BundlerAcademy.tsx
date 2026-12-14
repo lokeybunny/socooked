@@ -417,12 +417,6 @@ export default function BundlerAcademy() {
             <span className="text-[9px] tracking-[0.3em] uppercase text-emerald-400/70">Warren</span>
             <span className="text-sm sm:text-base font-light tracking-[0.18em] uppercase text-white/90 -mt-0.5">GURU</span>
           </Link>
-          <nav className="hidden md:flex items-center gap-7">
-            {nav.map(n => (
-              <a key={n.href} href={n.href} className="text-xs tracking-[0.15em] uppercase text-white/50 hover:text-emerald-300 transition-colors">{n.label}</a>
-            ))}
-            <a href="#how-it-works-video" className="text-xs tracking-[0.15em] uppercase text-white/50 hover:text-emerald-300 transition-colors">Video</a>
-          </nav>
           <button
             onClick={startCheckout}
             className="group relative px-4 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs tracking-[0.18em] uppercase font-medium text-black bg-gradient-to-r from-emerald-400 to-cyan-400 shadow-[0_0_24px_-4px_rgba(0,255,136,0.6)] hover:shadow-[0_0_36px_-2px_rgba(0,255,136,0.85)] transition-all"
