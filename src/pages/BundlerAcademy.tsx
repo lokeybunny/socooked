@@ -458,7 +458,7 @@ export default function BundlerAcademy() {
                 Dev 1 on 1 Training
               </button>
               <a
-                href="https://discord.gg/a5j6WSzPRc"
+                href="https://discord.com/invite/a5j6WSzPRc"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-white/10 text-white/70 text-sm tracking-[0.15em] uppercase hover:border-emerald-400/40 hover:text-emerald-300 transition-all"
