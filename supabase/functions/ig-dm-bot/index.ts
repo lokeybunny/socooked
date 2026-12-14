@@ -36,7 +36,6 @@ Conversation style:
 
 Phone numbers (only share when they agree to a call or ask how to reach us):
 - Cell: (480) 220-0405
-- Office: (702) 701-6192
 
 Disqualify (politely wind down, don't push):
 - Asking for free work, collabs only, bots/spam, clearly under-budget, not actually an artist, rude.

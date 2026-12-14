@@ -19,6 +19,7 @@
 // Set verify_jwt = false in supabase/config.toml.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { firstTimeTermsBlock, firstTimeTermsLine } from "../_shared/firstTimeTerms.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -154,10 +155,7 @@ function buildListingPreset(a: Args, isFirstTime: boolean) {
   }
 
   const paymentTermsBlock = isFirstTime
-    ? `Payment Terms (First-Time Customer Special):
-• 50% deposit of the total ($${(total / 2).toFixed(2)}) due upon signing this proposal — work begins after deposit is received.
-• The FINAL invoice is WAIVED as part of our first-time customer offer — no balance due after delivery.
-• Deposit may be paid via Zelle, Cash App, or debit/credit (after signing, use the /payme page for card payment).
+    ? `${firstTimeTermsBlock(total)}
 • Final video delivered as MP4 (1080×1920) after deposit is confirmed and assets are provided.
 • Additional revisions beyond the 2 included: $50 each.`
     : `Payment Terms:
@@ -167,7 +165,7 @@ function buildListingPreset(a: Args, isFirstTime: boolean) {
 • Additional revisions beyond the 2 included: $50 each.`;
 
   const termsLine = isFirstTime
-    ? `First-time customer special: 50% deposit ($${(total / 2).toFixed(2)}) due upon signature. The final invoice is WAIVED as part of the first-time customer offer — no balance due after delivery. Deposit accepted via Zelle, Cash App, or debit/credit through the /payme page after signing. Two (2) free revisions included. Additional revisions billed at $50 each. Final video delivered as MP4 in 9:16 (1080×1920) format. Additional bedrooms over 4 billed at $50/bedroom.`
+    ? `${firstTimeTermsLine(total)} Deposit accepted via Zelle, Cash App, or debit/credit through the /payme page after signing. Two (2) free revisions included. Additional revisions billed at $50 each. Final video delivered as MP4 in 9:16 (1080×1920) format. Additional bedrooms over 4 billed at $50/bedroom.`
     : `Full payment of $${total.toFixed(2)} due upon signature (returning customer rate — first-time special does not apply). Payable via Zelle, Cash App, or debit/credit through the /payme page after signing. Two (2) free revisions included. Additional revisions billed at $50 each. Final video delivered as MP4 in 9:16 (1080×1920) format. Additional bedrooms over 4 billed at $50/bedroom.`;
 
   const proposalBody = `Real Estate Listing Video — $${total} Package

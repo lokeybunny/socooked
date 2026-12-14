@@ -1,4 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { applyFirstTimeTerms, firstTimeTermsLine, firstTimeDeposit } from '../_shared/firstTimeTerms.ts'
 import { z } from 'https://esm.sh/zod@3.23.8'
 
 // ─── Input Validation Schemas ────────────────────────────────
@@ -3866,7 +3867,15 @@ IMPORTANT:
       console.log('[proposal-send] first-time check:', { proposal_id: id, email: p.client_email, isFirstTime })
 
       // Build proposal body if missing
-      const body_text = p.proposal_body || buildFallbackBody(p, isFirstTime)
+      let body_text = p.proposal_body || buildFallbackBody(p, isFirstTime)
+      if (isFirstTime) {
+        // First-time customers: 50% initial deposit, final invoice void — overrides any saved terms
+        body_text = applyFirstTimeTerms(body_text, Number(p.amount || 0))
+        const ftTerms = firstTimeTermsLine(Number(p.amount || 0))
+        await supabase.from('proposals').update({ proposal_body: body_text, terms: ftTerms }).eq('id', id)
+        p.proposal_body = body_text
+        p.terms = ftTerms
+      }
 
 
       // Find or create a customer to attach (most flows require customer_id on documents)
@@ -3963,7 +3972,7 @@ IMPORTANT:
         try {
           const firstName = String(p.client_name || '').trim().split(/\s+/)[0] || 'there'
           const smsBody = isFirstTime
-            ? `Hi ${firstName}, this is Warren — I just emailed you a proposal to review & sign: ${signUrl}\n\nFirst-time customer special: 50% down to start, and the final invoice is waived (no balance after delivery). Reply with any questions!`
+            ? `Hi ${firstName}, this is Warren — I just emailed you a proposal to review & sign: ${signUrl}\n\nFirst-time customer special: the initial deposit is 50% of the final price, and the final invoice is void (no balance after delivery). Reply with any questions!`
             : `Hi ${firstName}, this is Warren — I just emailed you a proposal to review & sign: ${signUrl}\n\nFull payment is due upfront on this one (the first-time customer special only applies to your first signed deal). Reply with any questions!`
           const smsUrl = `${Deno.env.get('SUPABASE_URL')}/functions/v1/powerdial-sms?action=send`
           const sr = await fetch(smsUrl, {
@@ -4017,7 +4026,7 @@ function buildFallbackBody(p: Record<string, any>, isFirstTime: boolean = true):
     ? items.map((li: any) => `• ${li.description || 'Item'} — ${li.quantity || 1} × $${Number(li.unit_price || 0).toFixed(2)}`).join('\n')
     : 'See attached pricing.'
   const defaultTerms = isFirstTime
-    ? 'First-time customer special: 50% deposit due upon signature. Final invoice is waived as part of the first-time customer offer — no balance due after delivery.'
+    ? firstTimeTermsLine(Number(p.amount || 0))
     : 'Full payment due upon signature (returning customer rate — first-time special does not apply).'
   return `PROPOSAL — ${p.title}
 
@@ -4035,7 +4044,7 @@ INVESTMENT
 Total: $${Number(p.amount || 0).toFixed(2)} ${p.currency || 'USD'}
 
 TERMS
-${p.terms || defaultTerms}
+${isFirstTime ? defaultTerms : (p.terms || defaultTerms)}
 
 ACCEPTANCE
 By signing below, the client accepts the scope, pricing, and terms outlined above.`
@@ -4046,8 +4055,8 @@ function buildProposalEmailHtml(p: Record<string, any>, signUrl: string, body: s
     ? `<div style="margin:18px 0;padding:14px 16px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;">
       <p style="margin:0 0 6px;font-size:14px;color:#065f46;font-weight:700;">🎁 First-Time Customer Special</p>
       <p style="margin:0;font-size:13px;color:#065f46;line-height:1.5;">
-        Initial deposit is <strong>50% of the final price</strong> due upon signature.
-        The <strong>final invoice is waived</strong> as part of our first-time customer offer —
+        Initial deposit is <strong>50% of the final price</strong> ($${firstTimeDeposit(Number(p.amount || 0)).toFixed(2)}), due upon signature.
+        The <strong>final invoice is void</strong> because of the first-time special offer —
         no balance due after delivery.
       </p>
     </div>`
